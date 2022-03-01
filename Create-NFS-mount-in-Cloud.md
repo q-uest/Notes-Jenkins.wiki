@@ -68,3 +68,31 @@ mount -a
 /jenkins-data 10.128.0.12(rw,sync,no_root_squash,no_subtree_check)
 /jenkins-data 10.128.0.13(rw,sync,no_root_squash,no_subtree_check)
 ```
+
+* Restart NFS Server to effect the changes
+
+```
+sudo systemctl restart nfs-kernel-server
+```
+
+* Configure NFS clients:
+
+# Create Mount path:
+```
+ mkdir -p /jenkins-data
+```
+
+# Add an entry like below @ /etc/fstab:
+
+```
+NFS-Server:Mount-Path      Client-mnt   mount-type  parameters 
+10.128.0.11:/jenkins-data /jenkins-data nfs         auto,nofail,noatime,nolock,intr,tcp,actimeo=1800 0 0
+```
+
+* Check the configuration works fine:
+
+```
+mount -a;df -h
+```
+You should be able to see the NFS mount in the o/p.
+
