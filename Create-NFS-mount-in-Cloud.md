@@ -1,31 +1,37 @@
+**Reference:**
 
-1) Create Disks/Volumes on the NFS Server Host:
+1) Create Disks (in GCP) & Attach it to the VM instance which acts like a NFS Server Host:
 https://devopscube.com/mount-extra-disks-on-google-cloud/
+
 
 2) Configure NFS Server/Client(s):
 https://www.digitalocean.com/community/tutorials/how-to-set-up-an-nfs-mount-on-ubuntu-20-04
 
 
-
-Add a disk and attach it to the node which is to be used as NFS server (mastser) host:
+On NFS Master Host:
 
 ```
-#List block device on the master and identify the device name of the disk
-###############################
+#.List block device on the master and identify the device name of the disk
+ #############################
 
 lsblk
 
-#Found the device name to be /dev/sdb
-#####################
+#.Found the device name, in this case, it was - /dev/sdc
+ #######################
 
-sudo mkfs.ext4 -m 0 -F -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/sdb
+sudo mkfs.ext4 -m 0 -F -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/sdc
+
+sudo mkdir -p /jenkins-data
+mount -o discard,defaults /dev/sdc /jenkins-data
 
 ```
+
+
 
 * Configure NFS Server host:
 
 Note:
-The kubernetes Master has been chooen as the NFS server host.
+The kubernetes Master has been choosen as the NFS server host in this case.
 
 ```
 sudo apt update
@@ -40,19 +46,25 @@ sudo apt install nfs-common -y
 ```
 
 
-* Create General Purpose Mount (on NFS Server host)
+* Configure NFS Master:
 
-we’ll create a general-purpose NFS mount that uses default NFS behavior to make it difficult for a user with root privileges on the client machine to interact with the host using those client superuser privileges. You might use something like this to store files which were uploaded using a content management system or to create space for users to easily share project files.
-
-
-
-The directory being created below will be owned by the host’s root user. NFS will translate any root operations on the client to the nobody:nogroup credentials as a security measure. Therefore, we need to change the directory ownership to match those credentials.
+**@/etc/fstab:**
 
 ```
-sudo mkdir /var/nfs/general -p
-ls -la /var/nfs/general
-sudo chown nobody:nogroup /var/nfs/general
+/dev/sdc /jenkins-data ext4 discard,defaults,noatime,nofail 0 2
 ```
 
+* Check the auto mount done above works fine:
 
-*  
+```
+mount -a
+```
+
+* Get IP addresses of those NFS clients and configure /etc/exports as below:
+
+**@/etc/exports:**
+
+```
+/jenkins-data 10.128.0.12(rw,sync,no_root_squash,no_subtree_check)
+/jenkins-data 10.128.0.13(rw,sync,no_root_squash,no_subtree_check)
+```
