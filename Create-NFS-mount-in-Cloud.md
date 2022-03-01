@@ -10,12 +10,12 @@ https://www.digitalocean.com/community/tutorials/how-to-set-up-an-nfs-mount-on-u
 Add a disk and attach it to the node which is to be used as NFS server (mastser) host:
 
 ```
-####List block device on the master and identify the device name of the disk
+List block device on the master and identify the device name of the disk
 ###############################
 
 lsblk
 
-####Found the device name to be /dev/sdb
+Found the device name to be /dev/sdb
 #####################
 
 sudo mkfs.ext4 -m 0 -F -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/sdb
