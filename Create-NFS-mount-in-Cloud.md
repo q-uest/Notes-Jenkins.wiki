@@ -82,7 +82,7 @@ sudo systemctl restart nfs-kernel-server
  mkdir -p /jenkins-data
 ```
 
-# Add an entry like below @ /etc/fstab:
+Add an entry like below @ /etc/fstab:
 
 ```
 NFS-Server:Mount-Path      Client-mnt   mount-type  parameters 
@@ -95,4 +95,3 @@ NFS-Server:Mount-Path      Client-mnt   mount-type  parameters
 mount -a;df -h
 ```
 You should be able to see the NFS mount in the o/p.
-
