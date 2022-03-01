@@ -8,10 +8,15 @@ RUN jenkins-plugin-cli --plugins blueocean kubernetes
 
 ```
 
-# Tag it and push it to DockerHub
+# Build Docker image
 
 ```
-docker tag jenkins:1.0 oshokumar/jenkins:1.0
+docker build -t oshokumar/jenkins:1.0 .
+```
+
+# Push the image to DockerHub
+
+```
 docker push oshokumar/jenkins:1.0
 
 ```
@@ -50,3 +55,10 @@ spec:
   selector:
     type: jencontroller
 ```
+
+Access the pod externally from internet:
+
+```
+http://34.67.3.2:31111/
+```
+
