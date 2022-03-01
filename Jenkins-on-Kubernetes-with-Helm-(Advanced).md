@@ -1,10 +1,10 @@
 *  Install Helm
 
 ```
-wget https://get.helm.sh/helm-v3.8.0-linux-amd64.tar.gz
-gunzip helm-v3.8.0-linux-amd64.tar.gz
-tar -xvf helm-v3.8.0-linux-amd64.tar
-sudo mv helm /usr/local/bin/helm
+   wget https://get.helm.sh/helm-v3.8.0-linux-amd64.tar.gz
+   gunzip helm-v3.8.0-linux-amd64.tar.gz
+   tar -xvf helm-v3.8.0-linux-amd64.tar
+   sudo mv helm /usr/local/bin/helm
 ```
 
 * Add Jenkins to Helm Charts Repo:
@@ -17,7 +17,7 @@ sudo mv helm /usr/local/bin/helm
 * Search Repo for Jenkins:
 
 ```
-helm search repo jenkinsci
+  helm search repo jenkinsci
 ```
 
 * Create a persistent volume (PV) 
