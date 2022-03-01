@@ -1,4 +1,4 @@
-# Create Dockerfile
+* Create Dockerfile
 
 ```
 FROM jenkins/jenkins:lts-slim 
@@ -8,13 +8,13 @@ RUN jenkins-plugin-cli --plugins blueocean kubernetes
 
 ```
 
-# Build Docker image
+* Build Docker image
 
 ```
 docker build -t oshokumar/jenkins:1.0 .
 ```
 
-# Push the image to DockerHub
+* Push the image to DockerHub
 
 ```
 docker push oshokumar/jenkins:1.0
@@ -22,7 +22,7 @@ docker push oshokumar/jenkins:1.0
 ```
 
 
-# Create pods
+* Create pods
 
 ```
 apiVersion: v1
@@ -37,7 +37,7 @@ spec:
     image: oshokumar/jenkins:1.0
 ```
 
-# Create NodePort Service for Jenkins pod
+ * Create NodePort Service for Jenkins pod
 
 ```
 apiVersion: v1
@@ -56,7 +56,7 @@ spec:
     type: jencontroller
 ```
 
-Access the pod externally from internet:
+* Access the pod externally from internet:
 
 ```
 http://34.67.3.2:31111/
