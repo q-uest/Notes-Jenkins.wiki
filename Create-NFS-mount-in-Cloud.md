@@ -26,8 +26,6 @@ mount -o discard,defaults /dev/sdc /jenkins-data
 
 ```
 
-
-
 * Configure NFS Server host:
 
 Note:
@@ -37,17 +35,6 @@ The kubernetes Master has been choosen as the NFS server host in this case.
 sudo apt update
 sudo apt install nfs-kernel-server
 ```
-
-* Configure NFS client(s)
-
-```
-sudo apt update
-sudo apt install nfs-common -y
-```
-
-
-* Configure NFS Master:
-
 **@/etc/fstab:**
 
 ```
@@ -69,11 +56,20 @@ mount -a
 /jenkins-data 10.128.0.13(rw,sync,no_root_squash,no_subtree_check)
 ```
 
-* Restart NFS Server to effect the changes
+* Restart NFS Server to effect the changes done on the host:
 
 ```
 sudo systemctl restart nfs-kernel-server
 ```
+
+
+* Configure the below on ALL NFS clients:
+
+```
+sudo apt update
+sudo apt install nfs-common -y
+```
+
 
 * Configure NFS clients:
 
