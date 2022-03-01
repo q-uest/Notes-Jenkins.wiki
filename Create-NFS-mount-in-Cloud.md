@@ -73,7 +73,8 @@ sudo apt install nfs-common -y
 
 * Configure NFS clients:
 
-# Create Mount path:
+Create Mount path:
+
 ```
  mkdir -p /jenkins-data
 ```
