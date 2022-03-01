@@ -20,6 +20,17 @@
   helm search repo jenkinsci
 ```
 
+* Pull/Download the Chart from Repo:
+
+helm pull <repo_name>/chart_name
+
+GET THE CHART NAME FROM THE O/P OF <helm serach repo> 
+
+```
+helm pull jenkinsci/jenkins
+```
+
+
 * Create a persistent volume (PV) 
 
 
