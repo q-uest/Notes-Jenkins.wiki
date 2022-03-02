@@ -97,8 +97,8 @@ helm install jenkins -n jenkins -f jenkins-values.yaml $chart
 ```
 
 ### Post-Installation:
-
-1.Get your 'admin' user password by running:
+1. Get the Jenkins URL to visit by running these commands in the same shell:
+1. Get your 'admin' user password by running:
 
 ```
 jsonpath="{.data.jenkins-admin-password}"
@@ -106,7 +106,7 @@ secret=$(kubectl get secret -n jenkins jenkins -o jsonpath=$jsonpath)
 echo $(echo $secret | base64 --decode)
 ```
 
-1.Get the Jenkins URL to visit by running these commands in the same shell:
+1. Get the Jenkins URL to visit by running these commands in the same shell:
 
 ```
  jsonpath="{.spec.ports[0].nodePort}"
