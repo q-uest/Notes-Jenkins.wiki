@@ -40,7 +40,7 @@ helm pull jenkinsci/jenkins
       https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud
 
     * Create Persistent Volume on the mounted volume:
-      ```
+```
 apiVersion: v1
 kind: PersistentVolume
 metadata:
@@ -55,5 +55,4 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   hostPath:
     path: /jenkins-data/
-
-      ```
+```
