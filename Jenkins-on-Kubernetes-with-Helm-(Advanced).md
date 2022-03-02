@@ -37,4 +37,23 @@ helm pull jenkinsci/jenkins
 * Create a persistent volume (PV) 
 
     * Create NFS mount:
-      (https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud)
+      https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud
+
+    * Create Persistent Volume on the mounted volume:
+      ```
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: jenkins-pv
+  namespace: jenkins
+spec:
+  storageClassName: jenkins-pv
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 10Gi
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: /jenkins-data/
+
+      ```
