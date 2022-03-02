@@ -62,6 +62,11 @@ mount -a
 sudo systemctl restart nfs-kernel-server
 ```
 
+* Change the owner/group of files to be created in the volume
+
+```
+sudo chown ubuntu:ubuntu /jenkins-data
+```
 
 * Configure the below on ALL NFS clients:
 
