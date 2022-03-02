@@ -34,4 +34,4 @@ helm pull jenkinsci/jenkins
 * Create a persistent volume (PV) 
 
     * Create NFS mount:
-      [https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud]
+      (https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud)
