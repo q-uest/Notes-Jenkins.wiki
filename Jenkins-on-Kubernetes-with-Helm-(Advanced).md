@@ -101,19 +101,19 @@ helm install jenkins -n jenkins -f jenkins-values.yaml $chart
 1. Get your 'admin' user password by running:
 
 ```
-$ jsonpath="{.data.jenkins-admin-password}"
-$ secret=$(kubectl get secret -n jenkins jenkins -o jsonpath=$jsonpath)
-$ echo $(echo $secret | base64 --decode)
+jsonpath="{.data.jenkins-admin-password}"
+secret=$(kubectl get secret -n jenkins jenkins -o jsonpath=$jsonpath)
+echo $(echo $secret | base64 --decode)
 ```
 
 1. Get the Jenkins URL to visit by running these commands in the same shell:
 
 ```
-$ jsonpath="{.spec.ports[0].nodePort}"
-$ NODE_PORT=$(kubectl get -n jenkins -o jsonpath=$jsonpath services jenkins)
-$ jsonpath="{.items[0].status.addresses[0].address}"
-$ NODE_IP=$(kubectl get nodes -n jenkins -o jsonpath=$jsonpath)
-$ echo http://$NODE_IP:$NODE_PORT/login
+ jsonpath="{.spec.ports[0].nodePort}"
+ NODE_PORT=$(kubectl get -n jenkins -o jsonpath=$jsonpath services jenkins)
+ jsonpath="{.items[0].status.addresses[0].address}"
+ NODE_IP=$(kubectl get nodes -n jenkins -o jsonpath=$jsonpath)
+ echo http://$NODE_IP:$NODE_PORT/login
 ```
 
 1. Login with the password from step 1 and the username: admin
