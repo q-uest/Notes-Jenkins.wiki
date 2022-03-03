@@ -119,3 +119,20 @@ echo $(echo $secret | base64 --decode)
 1. Login with the password from step 1 and the username: admin
 
 1. Use Jenkins Configuration as Code by specifying configScripts in your values.yaml file.
+
+
+
+
+======
+
+**Install SonarQube on Kubernetes**
+
+
+https://github.com/Oteemo/charts/blob/master/charts/sonarqube/README.md
+
+```
+helm repo add oteemocharts https://oteemo.github.io/charts
+helm pull oteemocharts/sonarqube
+```
+
+
