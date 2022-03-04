@@ -138,6 +138,8 @@ helm pull oteemocharts/sonarqube
 
 * Create PersistetVolume & PersistentVolumeClaims:
 
+* PV for SonarQube:
+
 ```
 apiVersion: v1
 kind: PersistentVolume
@@ -155,7 +157,7 @@ spec:
     path: /sonar-data
 ```
 
-PVC:
+* PVC for Sonarqube:
 
 ```
 apiVersion: v1
@@ -173,3 +175,50 @@ spec:
       storage: 10Gi
 ```
 
+* PV for Postgres:
+
+```
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: data-pv
+  namespace: jenkins
+spec:
+  storageClassName: data-pv
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 2Gi
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: /sonar-data/db1
+
+```
+
+* PVC for Postgres:
+
+```
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data1-pvc
+  namespace: jenkins
+spec:
+  storageClassName: data-pv
+  volumeName: data-pv
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+
+```
+
+* Update the statefulset's yaml as below to use the PVC:
+
+```
+   - name: data
+          persistentVolumeClaim:
+            claimName: data1-pvc
+
+```
