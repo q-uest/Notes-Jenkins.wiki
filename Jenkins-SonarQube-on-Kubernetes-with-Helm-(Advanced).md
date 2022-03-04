@@ -136,3 +136,40 @@ helm pull oteemocharts/sonarqube
 ```
 
 
+* Create PersistetVolume & PersistentVolumeClaims:
+
+```
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: sonarqube-pv
+  namespace: jenkins
+spec:
+  storageClassName: sonarqube-pv
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 10Gi
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: /sonar-data
+```
+
+PVC:
+
+```
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sonarqube-pvc
+  namespace: jenkins
+spec:
+  storageClassName: sonarqube-pv
+  volumeName: sonarqube-pv
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+```
+
