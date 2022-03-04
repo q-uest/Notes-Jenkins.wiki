@@ -214,7 +214,7 @@ spec:
 
 ```
 
-* Update the statefulset's yaml as below to use the PVC:
+* Update the statefulset's yaml of "sonarqube-postgresql" as below to use the PVC:
 
 ```
    - name: data
