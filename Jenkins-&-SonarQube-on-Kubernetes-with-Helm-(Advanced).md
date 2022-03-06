@@ -6,13 +6,12 @@
 
 * There are 2 services to support Jenkins (Master) at port 8000 & Jenkins Agent(Node/client) at port 50000.
 
-* When a Jenkins job is submitted to the Master:  
+* When a Jenkins job is submitted to the Master, the Jenkins Master (pod) will spawn a Jenkins controller agent pod (with the image "jenkins/inbound- 
+  agent:4.11.2-4") on the cluster. It uses the available configMap object named "jenkins-jenkins-jcasc-config" which contains the specification of the 
+  Controller Agent Pod.
 
-      * The Jenkins Master (pod) will spawn a Jenkins controller agent pod (with the image "jenkins/inbound-agent:4.11.2-4") on the cluster. It uses 
-        the available configMap object named "jenkins-jenkins-jcasc-config" which contains the specification of the Controller Agent Pod.
-
-      * The cluster details such as URL/port, Agent Pod's label etc. will be there with the Master configuration (check by navigating to "Manage Jenkins" 
-        => "Dashboard" => "Configure Clouds".
+* The cluster details such as URL/port, Agent Pod's label etc. will be there with the Master configuration (check by navigating to "Manage Jenkins" 
+  => "Dashboard" => "Configure Clouds".
 
 =====
 
