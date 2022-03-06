@@ -2,24 +2,21 @@
 **My understanding about how Jenkins work on Kubernetes...........**
 
               
-* The functionalities of Jenkins Master is supported by a Pod which uses the image, "jenkins/jenkins:2.319.3-jdk11".
+* The functionalities of Jenkins Master is supported by a Pod running on the cluster which is using the image, "jenkins/jenkins:2.319.3-jdk11".
 
-* There are 2 services setup for Jenkins. Jenkins (Master) at port 8000 & Jenkins Agent(Node/client) at port 50000.
+* There are 2 services to support Jenkins (Master) at port 8000 & Jenkins Agent(Node/client) at port 50000.
 
-* When a job is submitted, the Jenkins Master (pod) will spawn a Jenkins controller agent  pod on the cluster.  
+* When a Jenkins job is submitted to the Master:  
 
-* The image being used for the Jenkins Controller Agent is, "jenkins/inbound-agent:4.11.2-4".
+      * The Jenkins Master (pod) will spawn a Jenkins controller agent pod (with the image "jenkins/inbound-agent:4.11.2-4") on the cluster. It uses 
+        the available configMap object named "jenkins-jenkins-jcasc-config" which contains the specification of the Controller Agent Pod.
 
-* The details of kubernetes cluster/port, Agent Pod's label etc. will be there with the Master configuration (check by navigating to "Manage Jenkins" => "Dashboard" => "Configure Clouds".
-
-* The specification of the  Jenkins controller Agent's Pod  is with the kubernetes's configMap named, "jenkins-jenkins-jcasc-config" which will be used by the Jenkins Master Pod.
-
-
-
+      * The cluster details such as URL/port, Agent Pod's label etc. will be there with the Master configuration (check by navigating to "Manage Jenkins" 
+        => "Dashboard" => "Configure Clouds".
 
 =====
 
-
+**Installation of Jenkins with Helm **
 
 Ref: https://www.jenkins.io/doc/book/installing/kubernetes/#:~:text=A%20Kubernetes%20cluster%20adds%20a,right%20amount%20of%20resources%20available
 
