@@ -1,5 +1,5 @@
 
-**My understanding about how Jenkins setup on Kubernetes to work?**
+**My understanding about how Jenkins work on Kubernetes...........**
 
               
 * The functionalities of Jenkins Master is supported by a Pod which uses the image, "jenkins/jenkins:2.319.3-jdk11".
