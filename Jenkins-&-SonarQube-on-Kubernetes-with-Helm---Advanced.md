@@ -13,6 +13,14 @@
 * The cluster details such as URL/port, Agent Pod's label etc. will be there with the Master configuration (check it, by navigating to "Manage Jenkins" 
   => "Dashboard" => "Configure Clouds").
 
+
+**Concern(s) yet to be addressed:**
+
+* The workspace of jobs is created inside the controller agent's pod & it is temporary as it lasts only for the life time of the pod.
+
+
+
+
 =====
 
 **Installation of Jenkins with Helm **
