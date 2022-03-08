@@ -1,4 +1,6 @@
 
+Note: Helm templates are used to launch Jenkins. 
+
 **My understanding about how Jenkins work on Kubernetes cluster...........**
 
               
@@ -7,14 +9,14 @@
 * There are 2 services to support Jenkins (Master) at port 8000 & Jenkins Agent(Node/client) at port 50000.
 
 * When a Jenkins job is submitted, the Jenkins Master (pod) will spawn a Jenkins controller agent pod (with the image "jenkins/inbound- 
-  agent:4.11.2-4") on the cluster and stops it after the build. It uses the K8's configMap object named "jenkins-jenkins-jcasc-config" where it stores 
+  agent:4.11.2-4") on the cluster and deletes it after the build. It uses the K8's configMap object named "jenkins-jenkins-jcasc-config" where it stores 
   the specification of the Controller Agent and launches a pod out of it for each job. 
 
-* The Helm Release for Jenkins includes all the necessary plugins required including "kubernetes" . This plugin stores Agent Pod template & Container templates (these templates in turn includes Pod's labels, Docker image to launch, Environment   variables, requests, limits etc). You can see these settings  @ "Manage Jenkins" => "Dashboard" => "Configure Clouds".  
+* The Helm Release for Jenkins includes all the necessary plugins required including "kubernetes". This plugin stores Agent Pod & Containers templates (these templates in turn includes Pod's labels, Docker image to launch, Environment   variables, requests, limits etc). You can see these settings  @ "Manage Jenkins" => "Dashboard" => "Configure Clouds".  
 
-* Along with the above, the plugin stores more details such as k8's cluster URL/Ports, Jenkins URL, connection timeout, concurrency limit (The maximum number of concurrently running agent pods that are permitted in this Kubernetes Cloud. If set to empty it means no limit.)
+* Along with the above, the plugin needs to store/use more configuration details such as k8's cluster URL/Ports, Jenkins URL, connection timeout, concurrency limit (The maximum number of concurrently running agent pods that are permitted in this Kubernetes Cloud. If set to empty it means no limit.)
 
-* These required plugin configurations are stored and derived from the K8's configmap object named, "jenkins-jenkins-jcasc-config". If you want to make any changes to any of this configuration, either change it in Jenkins Master console direclty or by updating the configmap and recreating the Jenkins's Statefulset.
+* These required plugin configurations are stored and derived from the K8's configmap object named, "jenkins-jenkins-jcasc-config". If you want to make any changes to any of these configurations, either change it in Jenkins Master console directly or by updating the configmap and recreating the Jenkins's Statefulset.
 
 
 * The workspace for jobs is created by these controller agent pods in a shared volume - /var/jenkins_home which is mounted on the NFS mount (in this 
