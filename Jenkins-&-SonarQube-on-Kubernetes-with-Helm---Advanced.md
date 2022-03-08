@@ -12,11 +12,16 @@
   agent:4.11.2-4") on the cluster and deletes it after the build. It uses the K8's configMap object named "jenkins-jenkins-jcasc-config" where it stores 
   the specification of the Controller Agent and launches a pod out of it for each job. 
 
-* The Helm Release for Jenkins includes all the necessary plugins required including "kubernetes". This plugin stores Agent Pod & Containers templates (these templates in turn includes Pod's labels, Docker image to launch, Environment   variables, requests, limits etc). You can see these settings  @ "Manage Jenkins" => "Dashboard" => "Configure Clouds".  
+* The Helm Release for Jenkins includes all the necessary plugins required including "kubernetes". This plugin stores Agent Pod & Containers templates 
+  (these templates contain Pod's labels, Docker image to launch, Environment variables, Resource requests,limits etc). You can see these settings  @ 
+  "Manage Jenkins" => "Dashboard" => "Configure Clouds".  
 
-* Along with the above, the plugin needs to store/use more configuration details such as k8's cluster URL/Ports, Jenkins URL, connection timeout, concurrency limit (The maximum number of concurrently running agent pods that are permitted in this Kubernetes Cloud. If set to empty it means no limit.)
+* Along with the above, the plugin needs to store/use the other details such as k8's cluster URL/Ports, Jenkins URL, connection timeout, concurrency 
+  limit (The maximum number of concurrently running agent pods that are permitted in this Kubernetes Cloud. If set to empty it means no limit.)
 
-* These required plugin configurations are stored and derived from the K8's configmap object named, "jenkins-jenkins-jcasc-config". If you want to make any changes to any of these configurations, either change it in Jenkins Master console directly or by updating the configmap and recreating the Jenkins's Statefulset.
+* The Helm Jenkins repository has these required configurations in a configMap object called "jenkins-jenkins-jcasc-config". While creating the Jenkins 
+  components, these values are populated into the cloud configuration. If you want to change any configuration, get it done via Jenkins Master console 
+  directly or by updating the configmap and recreating the Jenkins's Statefulset.
 
 
 * The workspace for jobs is created by these controller agent pods in a shared volume - /var/jenkins_home which is mounted on the NFS mount (in this 
