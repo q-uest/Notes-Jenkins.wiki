@@ -1,5 +1,5 @@
 
-**Helm repository templates are used to launch Jenkins. **
+** Helm repository templates are used to launch Jenkins. **
 
 **My understanding about how Jenkins work on Kubernetes cluster...........**
 
