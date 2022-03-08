@@ -7,17 +7,13 @@
 * There are 2 services to support Jenkins (Master) at port 8000 & Jenkins Agent(Node/client) at port 50000.
 
 * When a Jenkins job is submitted, the Jenkins Master (pod) will spawn a Jenkins controller agent pod (with the image "jenkins/inbound- 
-  agent:4.11.2-4") on the cluster. It uses the configMap object named "jenkins-jenkins-jcasc-config" where it stores the specification of the 
-  Controller Agent Pod.
+  agent:4.11.2-4") on the cluster and stops it after the build. It uses the K8's configMap object named "jenkins-jenkins-jcasc-config" where it stores 
+  the specification of the Controller Agent and launches a pod out of it for each job. 
 
 * The cluster details such as URL/port, Agent Pod's label etc. will be there with the Master configuration (check it, by navigating to "Manage Jenkins" 
   => "Dashboard" => "Configure Clouds").
 
-
-**Concern(s) yet to be addressed:**
-
-* The workspace of jobs is created inside the controller agent's pod & it is temporary as it lasts only for the life time of the pod.
-
+* The workspace for jobs is created in a shared volume - /var/jenkins_home which is mounted on the NFS mount (in this case, 10.128.0.11:/jenkins-data).
 
 
 
