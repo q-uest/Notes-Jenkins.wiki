@@ -13,7 +13,8 @@
 * The cluster details such as URL/port, Agent Pod's label etc. will be there with the Master configuration (check it, by navigating to "Manage Jenkins" 
   => "Dashboard" => "Configure Clouds").
 
-* The workspace for jobs is created in a shared volume - /var/jenkins_home which is mounted on the NFS mount (in this case, 10.128.0.11:/jenkins-data).
+* The workspace for jobs is created by these controller agent pods in a shared volume - /var/jenkins_home which is mounted on the NFS mount (in this 
+  case, 10.128.0.11:/jenkins-data).
 
 
 
