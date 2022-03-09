@@ -1,6 +1,6 @@
 The summary of steps to be performed for an application deployment:
 
-1) Get the code from Repo and perform Static Code Analysis with SonarQube 
+1) Get the application code/scripts from the SCM Repo and perform Static Code Analysis with SonarQube 
 2) Build image of the application
 3) Identify if there is any misconfiguration with the application Helm Charts
 4) Push the application helm charts to Nexus 
@@ -52,7 +52,7 @@ pipeline{
 }
 
 ````
-**Build image of the application**
+**Build Docker image of the application**
 
 
 * Dockerfile:
@@ -82,3 +82,4 @@ WORKDIR webapps
 COPY --from=base /app/build/libs/sampleWeb-0.0.1-SNAPSHOT.war .
 RUN rm -rf ROOT && mv sampleWeb-0.0.1-SNAPSHOT.war ROOT.war
 ```
+
