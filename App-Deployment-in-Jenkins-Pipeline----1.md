@@ -1,6 +1,6 @@
 The summary of steps to be performed for an application deployment:
 
-1) Static Code Analysis with SonarQube 
+1) Get the code from Repo and perform Static Code Analysis with SonarQube 
 2) Build image of the application
 3) Identify if there is any misconfiguration with the application Helm Charts
 4) Push the application helm charts to Nexus 
@@ -13,7 +13,7 @@ The summary of steps to be performed for an application deployment:
 **The application code + jenkinsfile,Dockerfile etc. are available @ https://github.com/q-uest/CICD_Java_gradle_application**
 
 
-* The ci/cd steps/stages were tried one by one, starting from getting repo & checking static code analysis:
+**1) Get the code from Repo and perform Static Code Analysis with SonarQube **
 
 ```
 pipeline{
