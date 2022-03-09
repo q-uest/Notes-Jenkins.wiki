@@ -13,7 +13,7 @@ The summary of steps to be performed for an application deployment:
 **The application code + jenkinsfile,Dockerfile etc. are available @ https://github.com/q-uest/CICD_Java_gradle_application**
 
 
-** 1) Get the code from Repo and perform Static Code Analysis with SonarQube **
+** Get the code from Repo and perform Static Code Analysis with SonarQube **
 
 ```
 pipeline{
