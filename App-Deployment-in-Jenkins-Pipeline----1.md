@@ -60,7 +60,7 @@ pipeline{
   1) Build image
 
      * Start a container with the base image openjdk:11.
-     * Copy the repo contents from the job's workspace into the container.
+     * Copy the SCM repo contents of the application from the job's workspace into the container.
      * Generate the build with gradle.
 
   2) Copy the application WAR file into a tomcat container at the required path.
