@@ -13,6 +13,46 @@ The summary of steps to be performed for an application deployment:
 **The application code + jenkinsfile,Dockerfile etc. are available @ https://github.com/q-uest/CICD_Java_gradle_application**
 
 
+* The ci/cd steps/stages were tried one by one, starting from getting repo & checking static code analysis:
+
+```
+pipeline{
+       agent any
+        environment{
+        VERSION = "${env.BUILD_ID}"
+    }
+    stages{
+        stage('Get SCM Repository'){
+            steps 
+            {
+            checkout([$class: 'GitSCM', branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/q-uest/CICD_Java_gradle_application.git']]])
+            }
+        }
+        stage("sonar quality check"){
+            steps{
+                script{
+                    withSonarQubeEnv(credentialsId: 'ram-sq') {
+                            sh 'chmod +x gradlew'
+                            sh './gradlew sonarqube'
+                    }
+
+                    timeout(time: 1, unit: "HOURS")
+                    {
+                      def qg = waitForQualityGate()
+                      if (qg.status != 'OK') 
+                      {
+                           error "Pipeline aborted due to quality gate failure: ${qg.status}"
+                      }
+                    }
+
+                }  
+            }
+        }
+       }
+}
+
+````
+
 **Jenkinsfile:**
 
 ```
