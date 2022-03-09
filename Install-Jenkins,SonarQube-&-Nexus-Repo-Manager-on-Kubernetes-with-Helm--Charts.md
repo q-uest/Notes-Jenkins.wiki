@@ -52,7 +52,7 @@ Ref: https://www.jenkins.io/doc/book/installing/kubernetes/#:~:text=A%20Kubernet
   helm repo list
   helm repo update
 ```
-* Search Repo for Jenkins:
+* Get Chart Name by Searching Repo for Jenkins:
 
 ```
   helm search repo jenkinsci
@@ -287,3 +287,65 @@ statefulset.apps/jenkins                1/1     5d21h
 statefulset.apps/sonarqube-postgresql   1/1     3d1h
 
 ```
+
+=====
+
+**Nexus Repository Manager**
+
+* Get the repository templates, customise as required & create a Nexus release:
+
+```
+helm repo add sonatype https://sonatype.github.io/helm3-charts/
+helm search repo nexus-repo
+helm pull sonatype/nexus-repository-manager
+```
+
+* Create NFS mount & mount it onto /nexus-data
+
+* Create PV:
+
+```
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nexus-pv
+  namespace: jenkins
+spec:
+  storageClassName: nexus-pv
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 15Gi
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: /nexus-data/
+```
+
+* Update "storageClass" with "nexus-pv". 
+
+* Install the release:
+
+```
+helm install nexus-rel1 .
+```
+
+* Add a NodePort Service:
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: nexus-svc
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/instance: nexus-rel1
+    app.kubernetes.io/name: nexus-repository-manager
+  ports:
+    - port: 8081
+      targetPort: 8081
+      nodePort: 30081
+```
+
+
+
