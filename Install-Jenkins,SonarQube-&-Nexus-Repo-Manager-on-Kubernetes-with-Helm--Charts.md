@@ -301,7 +301,9 @@ helm pull sonatype/nexus-repository-manager
 ```
 
 * Create NFS mount & mount it onto /nexus-data
+  Refer: https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud
 
+   
 * Create PV:
 
 ```
