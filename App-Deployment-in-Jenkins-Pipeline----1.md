@@ -1,4 +1,4 @@
-Summary of steps to be performed for an application deployment:
+The summary of steps to be performed for an application deployment:
 
 1) Static Code Analysis with SonarQube 
 2) Build image of the application
