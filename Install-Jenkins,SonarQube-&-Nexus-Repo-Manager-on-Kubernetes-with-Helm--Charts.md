@@ -28,6 +28,15 @@
   case, 10.128.0.11:/jenkins-data).
 
 
+A MUST READ DOCUMENT:
+
+* How to Setup Jenkins Build Agents on Kubernetes Pods:
+https://devopscube.com/jenkins-build-agents-kubernetes/
+
+* Kubernetes plugin for Jenkins:
+https://plugins.jenkins.io/kubernetes/
+
+
 
 =====
 
