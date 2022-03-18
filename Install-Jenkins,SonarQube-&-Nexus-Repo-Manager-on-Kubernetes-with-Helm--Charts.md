@@ -79,6 +79,11 @@ GET THE CHART NAME FROM THE O/P OF <helm serach repo>
 helm pull jenkinsci/jenkins
 ```
 
+* Create a namespace - jenkins
+
+```
+kubectl create namespace jenkins
+```
 
 * Create a persistent volume (PV) 
 
