@@ -105,7 +105,7 @@ spec:
 
    * Create ServiceAccount named jenkins from the below yaml of the repo:
 ```
-https://raw.githubusercontent.com/installing-jenkins-on-kubernetes/jenkins-sa.yaml 
+https://raw.githubusercontent.com/jenkins-infra/jenkins.io/master/content/doc/tutorials/kubernetes/installing-jenkins-on-kubernetes/jenkins-sa.yaml
 ```
 
 ### Install Jenkins
