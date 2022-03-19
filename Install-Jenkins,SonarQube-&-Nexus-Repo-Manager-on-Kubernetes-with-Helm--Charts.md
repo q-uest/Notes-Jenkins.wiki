@@ -201,6 +201,7 @@ https://github.com/Oteemo/charts/blob/master/charts/sonarqube/README.md
 ```
 helm repo add oteemocharts https://oteemo.github.io/charts
 helm pull oteemocharts/sonarqube
+tar -xvf sonarqube-9.10.1.tgz
 ```
 
 
@@ -284,10 +285,13 @@ spec:
 
 * Update the statefulset's yaml of "sonarqube-postgresql" as below to use the PVC:
 
+Change the volumetemplates to only volumes & provide the exisiting pvc/storageclassname.
+
+
 ```
    - name: data
-          persistentVolumeClaim:
-            claimName: data1-pvc
+     persistentVolumeClaim:
+       claimName: data1-pvc
 
 ```
 
