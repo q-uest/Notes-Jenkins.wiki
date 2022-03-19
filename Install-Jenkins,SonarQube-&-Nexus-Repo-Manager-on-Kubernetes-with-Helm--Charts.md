@@ -149,7 +149,24 @@ helm install jenkins -n jenkins -f jenkins-values.yaml $chart
 
 ### Post-Installation:
 
-1. Get your 'admin' user password by running:
+1. The NodePort service has not been created for Jenkins by the helm commands above (Need to check on it). Create a NodePort service as below:
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: jenkins-svc
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/instance: jenkins
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 32000
+```
+
+2. Get your 'admin' user password by running:
 
 ```
 jsonpath="{.data.jenkins-admin-password}"
@@ -157,7 +174,7 @@ secret=$(kubectl get secret -n jenkins jenkins -o jsonpath=$jsonpath)
 echo $(echo $secret | base64 --decode)
 ```
 
-2. Get the Jenkins URL to visit by running these commands in the same shell:
+3. Get the Jenkins URL to visit by running these commands in the same shell:
 
 ```
  jsonpath="{.spec.ports[0].nodePort}"
