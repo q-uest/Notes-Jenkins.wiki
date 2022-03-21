@@ -196,6 +196,24 @@ echo $(echo $secret | base64 --decode)
 **Install SonarQube on Kubernetes**
 
 
+* Install NFS Subdir External Provisioner for the Postgresql databases 
+
+
+This is required to provision dynamic PVC's for Postgresql database's statefulset used by Sonarqube. 
+
+NFS server=10.138.0.7
+Exported Path=/database-data/db
+
+```
+helm repo add nfs-subdir-external-provisioner https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner/
+$ helm install nfs-subdir-external-provisioner nfs-subdir-external-provisioner/nfs-subdir-external-provisioner \
+    --set nfs.server=x.x.x.x \
+    --set nfs.path=/exported/path
+```
+
+
+
+
 https://github.com/Oteemo/charts/blob/master/charts/sonarqube/README.md
 
 ```
@@ -205,7 +223,44 @@ tar -xvf sonarqube-9.10.1.tgz
 ```
 
 
-* Create PersistetVolume & PersistentVolumeClaims:
+* Create PersistentVolume for Postgresql's statefulset: 
+
+
+```
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: data-pv
+  namespace: jenkins
+spec:
+  storageClassName: data-pv
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 8Gi
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    path: /database-data/db
+    server: 10.138.0.7
+```
+
+Update the VolumeClaimTemplates of the Statefulset of Postgresql:
+
+```
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes:
+          - "ReadWriteOnce"
+        resources:
+          requests:
+            storage: "2Gi"
+        storageClassName: data-pv
+```
+
+**HOW TO RESIZE A PV OR PVC? NEED TO CHECK YET.**
+
 
 * PV for SonarQube:
 
