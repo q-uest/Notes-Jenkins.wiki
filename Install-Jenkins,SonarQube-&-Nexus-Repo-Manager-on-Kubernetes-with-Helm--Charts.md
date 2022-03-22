@@ -221,6 +221,12 @@ helm repo add oteemocharts https://oteemo.github.io/charts
 helm pull oteemocharts/sonarqube
 tar -xvf sonarqube-9.10.1.tgz
 ```
+Provide the Volume details either for
+ a) Static Volume with PVC.
+ b) Dynamic PVC's - volumeClaimTemplates with StorageClassName
+ 
+
+* a)Static Volume with PVC
 
 
 * Create PersistentVolume for Postgresql's statefulset: 
@@ -239,16 +245,54 @@ spec:
   capacity:
     storage: 8Gi
   persistentVolumeReclaimPolicy: Retain
-  nfs:
+  hostPath:
     path: /database-data/db
-    server: 10.138.0.7
 ```
 
-Provide the Volume details either for
- a) Dynamic PVC's - volumeClaimTemplates with StorageClassName
- b) Static Volume with PVC.
+* Create PersistentVolumeClaim: 
 
- * a) Dynamic PVC's - volumeClaimTemplates with StorageClassName
+```
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data1-pvc
+  namespace: jenkins
+spec:
+  storageClassName: data-pv
+  volumeName: data-pv
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+```
+
+* Provide the claimName in the StatefulSet:
+
+```
+        - name: data
+          persistentVolumeClaim:
+            claimName: data1-pvc
+```
+
+
+ *  b) Dynamic PVC's - volumeClaimTemplates with StorageClassName
+
+* Create StorageClass:
+
+```
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: data-pv
+parameters:
+  type: pd-standard
+provisioner: cluster.local/nfs-subdir-external-provisioner
+allowVolumeExpansion: true
+reclaimPolicy: Delete
+```
+
+Update StatefulSet's volume spec:
 
 ```
   volumeClaimTemplates:
@@ -263,17 +307,11 @@ Provide the Volume details either for
         storageClassName: data-pv
 ```
 
-* b) Static Volume with PVC.
-
-```
-        - name: data
-          persistentVolumeClaim:
-            claimName: data1-pvc
-```
 
 
 **HOW TO RESIZE A PV OR PVC? NEED TO CHECK YET.**
 
+### SonarQube Installation:
 
 * PV for SonarQube:
 
