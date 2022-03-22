@@ -189,20 +189,25 @@ echo $(echo $secret | base64 --decode)
 1. Use Jenkins Configuration as Code by specifying configScripts in your values.yaml file.
 
 
-
-
 ======
 
-**Install SonarQube on Kubernetes**
 
 
-* Install NFS Subdir External Provisioner for the Postgresql databases 
+## ### Install SonarQube on Kubernetes
 
 
-This is required to provision dynamic PVC's for Postgresql database's statefulset used by Sonarqube. 
+### 1) Install Postgresql StatefulSet:
+
+
+
+     * Install NFS Subdir External Provisioner for the Postgresql databases with Helm
+
+
+Before running the helm chart, find the NFS server IP & Exported path & provide like the below:
 
 NFS server=10.138.0.7
 Exported Path=/database-data/db
+
 
 ```
 helm repo add nfs-subdir-external-provisioner https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner/
@@ -212,24 +217,25 @@ $ helm install nfs-subdir-external-provisioner nfs-subdir-external-provisioner/n
 ```
 
 
-
-
+Reference:
 https://github.com/Oteemo/charts/blob/master/charts/sonarqube/README.md
+
 
 ```
 helm repo add oteemocharts https://oteemo.github.io/charts
 helm pull oteemocharts/sonarqube
 tar -xvf sonarqube-9.10.1.tgz
 ```
-Provide the Volume details either for
- a) Static Volume with PVC.
- b) Dynamic PVC's - volumeClaimTemplates with StorageClassName
+There are 2 choices to go to for provisioning volumes: 
+
+ a) Static PV/PVC's
+ b) Dynamic Provisioning - with volumeClaimTemplates & StorageClassName
  
 
-* a)Static Volume with PVC
+* a)Static PV/PVC's:
 
 
-* Create PersistentVolume for Postgresql's statefulset: 
+          * Create PersistentVolume for Postgresql's statefulset: 
 
 
 ```
@@ -276,7 +282,7 @@ spec:
 ```
 
 
- *  b) Dynamic PVC's - volumeClaimTemplates with StorageClassName
+ *  b) Dynamic PVC's - with volumeClaimTemplates & StorageClassName
 
 * Create StorageClass:
 
