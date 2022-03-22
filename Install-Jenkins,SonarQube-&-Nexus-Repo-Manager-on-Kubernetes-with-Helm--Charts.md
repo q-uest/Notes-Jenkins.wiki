@@ -244,7 +244,11 @@ spec:
     server: 10.138.0.7
 ```
 
-Update the VolumeClaimTemplates of the Statefulset of Postgresql:
+Provide the Volume details either for
+ a) Dynamic PVC's - volumeClaimTemplates with StorageClassName
+ b) Static Volume with PVC.
+
+ * a) Dynamic PVC's - volumeClaimTemplates with StorageClassName
 
 ```
   volumeClaimTemplates:
@@ -258,6 +262,15 @@ Update the VolumeClaimTemplates of the Statefulset of Postgresql:
             storage: "2Gi"
         storageClassName: data-pv
 ```
+
+* b) Static Volume with PVC.
+
+```
+        - name: data
+          persistentVolumeClaim:
+            claimName: data1-pvc
+```
+
 
 **HOW TO RESIZE A PV OR PVC? NEED TO CHECK YET.**
 
