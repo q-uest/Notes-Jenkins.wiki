@@ -476,31 +476,33 @@ Here is the kubernetes's objects post-installation of both Jenkins/Sonarqube :
 
 ```
 NAME                                                   READY   STATUS    RESTARTS   AGE
-pod/jenkins-0                                          2/2     Running   14         3d15h
-pod/nfs-subdir-external-provisioner-5df6f58947-l9lcn   1/1     Running   2          26h
-pod/release-name-postgresql-0                          1/1     Running   0          10m
-pod/release-name-sonarqube-76df9dc647-8zm6j            1/1     Running   4          25h
-pod/release-name-ui-test                               0/1     Error     0          3d2h
+pod/jenkins-0                                          2/2     Running   28         5d19h
+pod/nfs-subdir-external-provisioner-5df6f58947-snwq6   1/1     Running   5          32h
+pod/release-name-postgresql-0                          1/1     Running   0          49m
+pod/release-name-sonarqube-76df9dc647-f7t7c            1/1     Running   1          49m
+pod/release-name-ui-test                               0/1     Error     0          5d6h
 
-NAME                                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
-service/jenkins                            ClusterIP   10.101.19.68    <none>        8080/TCP         3d15h
-service/jenkins-agent                      ClusterIP   10.102.57.235   <none>        50000/TCP        3d15h
-service/jenkins-svc                        NodePort    10.109.171.14   <none>        8080:32000/TCP   3d6h
-service/release-name-postgresql            ClusterIP   10.106.71.211   <none>        5432/TCP         3d2h
-service/release-name-postgresql-headless   ClusterIP   None            <none>        5432/TCP         3d2h
-service/release-name-sonarqube             ClusterIP   10.103.71.177   <none>        9000/TCP         3d2h
+NAME                                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/jenkins                            ClusterIP   10.101.19.68     <none>        8080/TCP         5d19h
+service/jenkins-agent                      ClusterIP   10.102.57.235    <none>        50000/TCP        5d19h
+service/jenkins-svc                        NodePort    10.109.171.14    <none>        8080:32000/TCP   5d10h
+service/release-name-postgresql            ClusterIP   10.106.71.211    <none>        5432/TCP         5d6h
+service/release-name-postgresql-headless   ClusterIP   None             <none>        5432/TCP         5d6h
+service/release-name-sonarqube             ClusterIP   10.103.71.177    <none>        9000/TCP         5d6h
+service/sqsvc                              NodePort    10.106.124.231   <none>        9000:31111/TCP   4m19s
 
 NAME                                              READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/nfs-subdir-external-provisioner   1/1     1            1           26h
-deployment.apps/release-name-sonarqube            1/1     1            1           25h
+deployment.apps/nfs-subdir-external-provisioner   1/1     1            1           32h
+deployment.apps/release-name-sonarqube            1/1     1            1           3d5h
 
 NAME                                                         DESIRED   CURRENT   READY   AGE
-replicaset.apps/nfs-subdir-external-provisioner-5df6f58947   1         1         1       26h
-replicaset.apps/release-name-sonarqube-76df9dc647            1         1         1       25h
+replicaset.apps/nfs-subdir-external-provisioner-5df6f58947   1         1         1       32h
+replicaset.apps/release-name-sonarqube-6fd749c6cf            0         0         0       4h49m
+replicaset.apps/release-name-sonarqube-76df9dc647            1         1         1       3d5h
 
 NAME                                       READY   AGE
-statefulset.apps/jenkins                   1/1     3d15h
-statefulset.apps/release-name-postgresql   1/1     10m
+statefulset.apps/jenkins                   1/1     5d19h
+statefulset.apps/release-name-postgresql   1/1     49m
 
 ```
 
