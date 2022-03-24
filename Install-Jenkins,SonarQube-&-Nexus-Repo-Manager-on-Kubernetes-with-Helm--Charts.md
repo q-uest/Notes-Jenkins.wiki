@@ -451,6 +451,23 @@ spec:
       storage: 10Gi
 ```
 
+Create a NodePort Service:
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: sqsvc
+spec:
+  selector:
+    app: sonarqube
+  type: NodePort
+  ports:
+    - port: 9000
+      targetPort: 9000
+      nodePort: 31111
+```
+
 
 
 
