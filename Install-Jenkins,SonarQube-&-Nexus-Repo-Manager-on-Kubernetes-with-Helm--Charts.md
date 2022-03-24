@@ -314,8 +314,7 @@ Update StatefulSet's volume spec:
 ```
 
 
-How the runAsUser/runAsGroup/fsGroup are used with the Postgresql"?
-
+How the runAsUser/runAsGroup/fsGroup are used by Helm Charts for Postgresql?
 
 
 
