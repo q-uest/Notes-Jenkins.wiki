@@ -541,7 +541,7 @@ spec:
     path: /nexus-data/
 ```
 
-* Update "storageClass" with "nexus-pv". 
+* Update "storageClass" as "nexus-pv" with values.yaml of helm chart.
 
 * Install the release:
 
