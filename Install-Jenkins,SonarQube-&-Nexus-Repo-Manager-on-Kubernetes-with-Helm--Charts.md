@@ -311,7 +311,11 @@ spec:
 
  *  b) Dynamic PVC's - with volumeClaimTemplates & StorageClassName
 
-* Create StorageClass:
+Note:
+    There must have been a storage class created when you created NFS provisioner for Postgresql. 
+    If at all, you want to create a new storage class, use the below spec for SC.
+
+* Create StorageClass :
 
 ```
 apiVersion: storage.k8s.io/v1
