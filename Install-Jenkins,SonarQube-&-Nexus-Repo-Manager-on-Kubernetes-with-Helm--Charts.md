@@ -253,6 +253,21 @@ helm repo add oteemocharts https://oteemo.github.io/charts
 helm pull oteemocharts/sonarqube
 tar -xvf sonarqube-9.10.1.tgz
 ```
+
+There are 2 ways to install Sonarqube:
+
+1) Generating manifest files, update them as required 
+2) Configure values.yaml & Install helm release.
+
+### 1) Generate manifest files for Sonarqube & Executing....:
+
+```
+helm template . > sonarqube.yaml
+```
+
+
+* Edit "sonarqube.yaml" generated above as described below
+
 There are 2 choices to go to for provisioning volumes: 
 
  a) Static PV/PVC's
@@ -344,6 +359,60 @@ Update StatefulSet's volume spec:
         storageClassName: data-pv
 ```
 
+### 2) Configure values.yaml & Install helm release.
+
+
+
+Search for Helm Charts in the Repository
+
+```
+helm search repo oteemocharts
+```
+
+OUTPUT:
+
+```
+NAME                            CHART VERSION   APP VERSION     DESCRIPTION
+oteemocharts/che                0.1.5           7.3.1           A Helm chart for deploying Eclipse Che to Kuber...
+oteemocharts/nexusiq            1.0.5           1.63.0          A Helm chart for Nexus IQ
+oteemocharts/sonarqube          9.10.1          8.9.7-community SonarQube is an open sourced code quality scann...
+oteemocharts/sonatype-nexus     5.4.0           3.37.3          Sonatype Nexus is an open source repository man...
+```
+
+Install SonarQube:
+
+```
+ helm install sonarqube oteemocharts/sonarqube -f values.yaml
+```
+
+Kubernetes objects created by the release:
+
+```
+
+NAME                                     READY   STATUS    RESTARTS   AGE
+pod/sonarqube-postgresql-0               1/1     Running   0          6m26s
+pod/sonarqube-sonarqube-b5fc958c-s8v92   1/1     Running   0          6m26s
+
+
+NAME                                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/sonarqube-postgresql            ClusterIP   10.107.38.220    <none>        5432/TCP         6m26s
+service/sonarqube-postgresql-headless   ClusterIP   None             <none>        5432/TCP         6m26s
+service/sonarqube-sonarqube             ClusterIP   10.104.240.139   <none>        9000/TCP         6m26s
+
+
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/sonarqube-sonarqube   1/1     1            1           6m26s
+
+
+NAME                                           DESIRED   CURRENT   READY   AGE
+replicaset.apps/sonarqube-sonarqube-b5fc958c   1         1         1       6m26s
+
+NAME                                    READY   AGE
+statefulset.apps/sonarqube-postgresql   1/1     6m26s
+
+
+
+```
 
 How the runAsUser/runAsGroup/fsGroup are used by Helm Charts for Postgresql?
 
