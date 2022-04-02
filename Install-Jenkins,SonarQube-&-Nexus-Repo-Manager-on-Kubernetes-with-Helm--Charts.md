@@ -145,9 +145,10 @@ helm install jenkins -n jenkins -f jenkins-values.yaml $chart
 
 The Jenkins Pod got the below error, due to some conflicts identified by the Pod between the versions of the listed Jenkins' Dependencies,
 
+```
 NAME            READY   STATUS                  RESTARTS   AGE
 pod/jenkins-0   0/2     Init:CrashLoopBackOff   7          11m
-
+```
 
 
 ```
