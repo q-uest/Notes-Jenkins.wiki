@@ -256,10 +256,10 @@ tar -xvf sonarqube-9.10.1.tgz
 
 There are 2 ways to install Sonarqube:
 
-1) Generating manifest files, update them as required 
-2) Configure values.yaml & Install helm release.
+1) Generate K8's manifest files, customize & install 
+2) Configure values.yaml & Install helm release
 
-### 1) Generate manifest files for Sonarqube & Executing....:
+### 1) Generate K8's manifest files, customize & install:
 
 ```
 helm template . > sonarqube.yaml
