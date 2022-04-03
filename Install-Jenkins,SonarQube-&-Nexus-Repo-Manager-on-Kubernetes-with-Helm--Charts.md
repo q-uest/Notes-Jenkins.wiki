@@ -315,6 +315,47 @@ spec:
       storage: 2Gi
 ```
 
+   * SonarQube Installation:
+
+* PV for SonarQube:
+
+```
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: sonarqube-pv
+  namespace: jenkins
+spec:
+  storageClassName: sonarqube-pv
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 10Gi
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: /database-data
+```
+
+* PVC for Sonarqube:
+
+```
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sonarqube-pvc
+  namespace: jenkins
+spec:
+  storageClassName: sonarqube-pv
+  volumeName: sonarqube-pv
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+```
+
+
+
 * Provide the claimName in the StatefulSet:
 
 ```
@@ -359,7 +400,11 @@ Update StatefulSet's volume spec:
         storageClassName: data-pv
 ```
 
-### 2) Configure values.yaml & Install helm release.
+
+
+
+
+### 2) Customize values.yaml & Install helm release.
 
 
 
@@ -511,45 +556,6 @@ The userid, 1001 is different in the hostos, hence it is different (oshokumar13)
 
 
 **HOW TO RESIZE A PV OR PVC? NEED TO CHECK YET.**
-
-### SonarQube Installation:
-
-* PV for SonarQube:
-
-```
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: sonarqube-pv
-  namespace: jenkins
-spec:
-  storageClassName: sonarqube-pv
-  accessModes:
-  - ReadWriteOnce
-  capacity:
-    storage: 10Gi
-  persistentVolumeReclaimPolicy: Retain
-  hostPath:
-    path: /database-data
-```
-
-* PVC for Sonarqube:
-
-```
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: sonarqube-pvc
-  namespace: jenkins
-spec:
-  storageClassName: sonarqube-pv
-  volumeName: sonarqube-pv
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 10Gi
-```
 
 Create a NodePort Service:
 
