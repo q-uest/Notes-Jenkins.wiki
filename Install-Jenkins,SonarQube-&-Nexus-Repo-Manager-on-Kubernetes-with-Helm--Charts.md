@@ -677,7 +677,17 @@ spec:
 
 ### Running Jenkins Jobs 
 
-The examples used are from (https://devopscube.com/jenkins-build-agents-kubernetes/)
+
+The examples used are from - https://devopscube.com/jenkins-build-agents-kubernetes/
+
+Here is what you should know about the POD template.
+
+* By default, a JNLP container image is used by the plugin to connect to the Jenkins server. You can override with a custom JNLP image provided you give 
+  the name jnlp in the container template.
+
+* You can have multiple container templates in a single pod template. Then, each container can be used in different pipeline stages.
+
+* POD_LABEL will assign a random build label to the pod when the build is triggered. You cannot give any other names other than POD_LABEL
 
 ```
 podTemplate {
