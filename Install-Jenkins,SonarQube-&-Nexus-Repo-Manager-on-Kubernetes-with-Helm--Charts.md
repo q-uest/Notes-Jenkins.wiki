@@ -682,8 +682,8 @@ The examples used are from - https://devopscube.com/jenkins-build-agents-kuberne
 
 Here is what you should know about the POD template.
 
-* By default, a JNLP container image is used by the plugin to connect to the Jenkins server. You can override with a custom JNLP image provided you give 
-  the name jnlp in the container template.
+* By default, a JNLP container image is used by the Kubernetes plugin (for Jenkins) to connect to the Jenkins server. It will replace the default image 
+  with the image whose container name in the template is given as "jnlp".
 
 * You can have multiple container templates in a single pod template. Then, each container can be used in different pipeline stages.
 
