@@ -675,4 +675,331 @@ spec:
 ```
 
 
+### Running Jenkins Jobs 
+
+The examples used are from (https://devopscube.com/jenkins-build-agents-kubernetes/)
+
+```
+podTemplate {
+    node(POD_LABEL) {
+        stage('Run shell') {
+            sh 'echo hello world'
+        }
+    }
+}
+```
+
+When executed, an Agent (Node/controller) will be provisioned from something like the following template & the given shell command will be executed in it.
+[ The below one  is copied from the Jenkins Job's console-Output ] :
+
+```
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  annotations:
+    buildUrl: "http://jenkins.jenkins.svc.cluster.local:8080/job/test1/1/"
+    runUrl: "job/test1/1/"
+  labels:
+    jenkins/jenkins-jenkins-agent: "true"
+    jenkins/label-digest: "21d3b66c8b6cd7f1cf2f1803e1b9690b56b644ca"
+    jenkins/label: "test1_1-0z0p9"
+  name: "test1-1-0z0p9-3fkms-8g3v7"
+  namespace: "jenkins"
+spec:
+  containers:
+  - env:
+    - name: "JENKINS_SECRET"
+      value: "********"
+    - name: "JENKINS_TUNNEL"
+      value: "jenkins-agent.jenkins.svc.cluster.local:50000"
+    - name: "JENKINS_AGENT_NAME"
+      value: "test1-1-0z0p9-3fkms-8g3v7"
+    - name: "JENKINS_NAME"
+      value: "test1-1-0z0p9-3fkms-8g3v7"
+    - name: "JENKINS_AGENT_WORKDIR"
+      value: "/home/jenkins/agent"
+    - name: "JENKINS_URL"
+      value: "http://jenkins.jenkins.svc.cluster.local:8080/"
+    image: "jenkins/inbound-agent:4.11-1-jdk11"
+    name: "jnlp"
+    resources:
+      limits: {}
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  nodeSelector:
+    kubernetes.io/os: "linux"
+  restartPolicy: "Never"
+  volumes:
+  - emptyDir:
+      medium: ""
+    name: "workspace-volume"
+```
+
+###  Pod Template with Multi-containers example:
+
+How the Agent (node) template will be updated when multiple containers are defined as given below:
+
+```
+podTemplate(containers: [
+    containerTemplate(
+        name: 'maven', 
+        image: 'maven:3.8.1-jdk-8', 
+        command: 'sleep', 
+        args: '30d'
+        ),
+    containerTemplate(
+        name: 'python', 
+        image: 'python:latest', 
+        command: 'sleep', 
+        args: '30d')
+  ]) {
+
+    node(POD_LABEL) {
+        stage('Get a Maven project') {
+            git branch: 'main', url: 'https://github.com/spring-projects/spring-petclinic.git'
+            container('maven') {
+                stage('Build a Maven project') {
+                    sh '''
+                    echo "maven build"
+                    '''
+                }
+            }
+        }
+
+        stage('Get a Python Project') {
+            git url: 'https://github.com/hashicorp/terraform.git', branch: 'main'
+            container('python') {
+                stage('Build a Go project') {
+                    sh '''
+                    echo "Go Build"
+                    '''
+                }
+            }
+        }
+
+    }
+}
+```
+
+
+The Agent template will be like the below (from console output of the job from Jenkins). There will be multiple containers as configured in the job above, apart from the default "jnlp" container.
+
+```
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  annotations:
+    buildUrl: "http://jenkins.jenkins.svc.cluster.local:8080/job/multi-cont-pipeline/3/"
+    runUrl: "job/multi-cont-pipeline/3/"
+  labels:
+    jenkins/jenkins-jenkins-agent: "true"
+    jenkins/label-digest: "2368df7756af5e2b7c6a6a8be70aa1cf05014111"
+    jenkins/label: "multi-cont-pipeline_3-zg79v"
+  name: "multi-cont-pipeline-3-zg79v-s43xw-5g8lm"
+  namespace: "jenkins"
+spec:
+  containers:
+  - args:
+    - "30d"
+    command:
+    - "sleep"
+    image: "python:latest"
+    imagePullPolicy: "IfNotPresent"
+    name: "python"
+    resources:
+      limits: {}
+      requests: {}
+    tty: false
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - args:
+    - "30d"
+    command:
+    - "sleep"
+    image: "maven:3.8.1-jdk-8"
+    imagePullPolicy: "IfNotPresent"
+    name: "maven"
+    resources:
+      limits: {}
+      requests: {}
+    tty: false
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - env:
+    - name: "JENKINS_SECRET"
+      value: "********"
+    - name: "JENKINS_TUNNEL"
+      value: "jenkins-agent.jenkins.svc.cluster.local:50000"
+    - name: "JENKINS_AGENT_NAME"
+      value: "multi-cont-pipeline-3-zg79v-s43xw-5g8lm"
+    - name: "JENKINS_NAME"
+      value: "multi-cont-pipeline-3-zg79v-s43xw-5g8lm"
+    - name: "JENKINS_AGENT_WORKDIR"
+      value: "/home/jenkins/agent"
+    - name: "JENKINS_URL"
+      value: "http://jenkins.jenkins.svc.cluster.local:8080/"
+    image: "jenkins/inbound-agent:4.11-1-jdk11"
+    name: "jnlp"
+    resources:
+      limits: {}
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  nodeSelector:
+    kubernetes.io/os: "linux"
+  restartPolicy: "Never"
+  volumes:
+  - emptyDir:
+      medium: ""
+    name: "workspace-volume"
+```
+
+
+
+### Using Shared Persistent Volumes With Jenkins Docker Agent Pods
+
+The use case of this is, to retain the maven repository (.m2/repository) besides the transient nature of the agent pod where the application is build using "maven".
+
+* Create a PVC:
+
+```
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: maven-repo-storage
+  namespace: jenkins
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 50Gi
+  storageClassName: jenkins-sc
+```
+
+* The Maven Job (with PVC) :
+
+```
+podTemplate(containers: [
+  containerTemplate(
+      name: 'maven', 
+      image: 'maven:latest', 
+      command: 'sleep', 
+      args: '99d'
+      )
+  ], 
+  
+  volumes: [
+  persistentVolumeClaim(
+      mountPath: '/root/.m2/repository', 
+      claimName: 'maven-repo-storage', 
+      readOnly: false
+      )
+  ]) 
+
+{
+  node(POD_LABEL) {
+    stage('Build Petclinic Java App') {
+      git url: 'https://github.com/spring-projects/spring-petclinic.git', branch: 'main'
+      container('maven') {
+        sh 'mvn -B -ntp clean package -DskipTests'
+      }
+    }
+  }
+}
+
+```
+
+The Agent is setup with the following template (per the Jenkins job's console output):
+
+Note:
+
+The maven container's path (/root/.m2/repository) is mounted on to the PVC now. Hence, the the repository is once downloaded, the subsequent execution of the same job will have lesser duration.
+
+```
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  annotations:
+    buildUrl: "http://jenkins.jenkins.svc.cluster.local:8080/job/pcl-pljob1/2/"
+    runUrl: "job/pcl-pljob1/2/"
+  labels:
+    jenkins/jenkins-jenkins-agent: "true"
+    jenkins/label-digest: "5246da42bcc7766ac8de1dfe375cab7a1105b37c"
+    jenkins/label: "pcl-pljob1_2-qms2t"
+  name: "pcl-pljob1-2-qms2t-ckv8n-ktjdx"
+  namespace: "jenkins"
+spec:
+  containers:
+  - args:
+    - "99d"
+    command:
+    - "sleep"
+    image: "maven:latest"
+    imagePullPolicy: "IfNotPresent"
+    name: "maven"
+    resources:
+      limits: {}
+      requests: {}
+    tty: false
+    volumeMounts:
+    - mountPath: "/root/.m2/repository"
+      name: "volume-0"
+      readOnly: false
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - env:
+    - name: "JENKINS_SECRET"
+      value: "********"
+    - name: "JENKINS_TUNNEL"
+      value: "jenkins-agent.jenkins.svc.cluster.local:50000"
+    - name: "JENKINS_AGENT_NAME"
+      value: "pcl-pljob1-2-qms2t-ckv8n-ktjdx"
+    - name: "JENKINS_NAME"
+      value: "pcl-pljob1-2-qms2t-ckv8n-ktjdx"
+    - name: "JENKINS_AGENT_WORKDIR"
+      value: "/home/jenkins/agent"
+    - name: "JENKINS_URL"
+      value: "http://jenkins.jenkins.svc.cluster.local:8080/"
+    image: "jenkins/inbound-agent:4.11-1-jdk11"
+    name: "jnlp"
+    resources:
+      limits: {}
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+    volumeMounts:
+    - mountPath: "/root/.m2/repository"
+      name: "volume-0"
+      readOnly: false
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  nodeSelector:
+    kubernetes.io/os: "linux"
+  restartPolicy: "Never"
+  volumes:
+  - name: "volume-0"
+    persistentVolumeClaim:
+      claimName: "maven-repo-storage"
+      readOnly: false
+  - emptyDir:
+      medium: ""
+    name: "workspace-volume"
+
+```
 
