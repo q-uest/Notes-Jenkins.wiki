@@ -612,6 +612,16 @@ statefulset.apps/release-name-postgresql   1/1     49m
 
 ```
 
+### SonarQube Post-installation steps/configuration
+
+Note:
+It is mandatory to configure a Webhook at SonarQube end, in order to receive reports produced by it from Jenkins's Pipeline jobs. Refer the below & configure the same.
+
+https://github.com/q-uest/Notes-Jenkins/wiki/Jenkins-Pipeline-App-Job-with-Sonarqube-on-K8s-cluster
+
+
+
+
 =====
 
 **Nexus Repository Manager**
