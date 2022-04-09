@@ -1,14 +1,11 @@
 Welcome to the jenkins-notes wiki!
 
 
-* Jenkins as a Pod on Kubernetes Cluster
+* Running Jenkins as a Pod on Kubernetes Cluster
 
-  * Set up Jenkins on K8's
+  * Install/Configure Jenkins on K8's 
 
-  * Configure Jenkins 
+  * Issues/Workaround with Kubernetes Plugin while Launching Agents(https://github.com/q-uest/Notes-Jenkins/wiki/Use-%22PodTemplate%22-as-a-WorkAround-for--%22JNLP%22container-issues-with-Kubernetes-Plugin)
 
-  * Configure Jobs
-
-  * Issues/Workaround 
 
 
