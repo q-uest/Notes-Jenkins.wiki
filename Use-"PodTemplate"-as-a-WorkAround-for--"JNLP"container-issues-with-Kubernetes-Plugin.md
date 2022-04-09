@@ -38,7 +38,9 @@ podTemplate(cloud: 'kubernetes', containers: [containerTemplate(args: '', comman
 
 ### Example 2 : Pipeline job using SonarQube & gradle
 
-SCM: https://github.com/q-uest/CICD_Java_gradle_application.git
+Reference: https://github.com/q-uest/Notes-Jenkins/wiki/Jenkins-Pipeline-App-Job-with-Sonarqube-on-K8s-cluster
+SCM Repo URL: https://github.com/q-uest/CICD_Java_gradle_application.git
+
 
 ```
 podTemplate(cloud: 'kubernetes', containers: [containerTemplate(args: '', command: '', image: 'jenkins/inbound-agent:latest', livenessProbe: containerLivenessProbe(execArgs: '', failureThreshold: 0, initialDelaySeconds: 0, periodSeconds: 0, successThreshold: 0, timeoutSeconds: 0), name: 'jnlp', resourceLimitCpu: '500m', resourceLimitEphemeralStorage: '', resourceLimitMemory: '1000Mi', resourceRequestCpu: '500m', resourceRequestEphemeralStorage: '', resourceRequestMemory: '1000Mi', workingDir: '/home/jenkins/agent')], namespace: 'jenkins') 
