@@ -5,7 +5,7 @@ Welcome to the jenkins-notes wiki!
 
   * Install/Configure Jenkins on K8's 
 
-  * [ Issues/Workaround with Kubernetes Plugin while Launching Agents](https://github.com/q-uest/Notes-Jenkins/wiki/Use-%22PodTemplate%22-as-a-WorkAround-for--%22JNLP%22container-issues-with-Kubernetes-Plugin)
+  * [Issues with Kubernetes Plugin while Launching Agents & WorkAround](https://github.com/q-uest/Notes-Jenkins/wiki/Use-%22PodTemplate%22-as-a-WorkAround-for--%22JNLP%22container-issues-with-Kubernetes-Plugin)
 
 
 
